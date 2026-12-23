@@ -7,12 +7,10 @@ const profile = {
   imageUrl: "https://avatars.githubusercontent.com/u/35210698?v=4",
 };
 
-// 더미 데이터: 진짜 내용은 나중에 교체
-
 const links = [
-  { title: "GitHub", url: "https://github.com" },
-  { title: "LinkedIn", url: "https://www.linkedin.com" },
-  { title: "Blog", url: "https://example.com/blog" },
+  { title: "😎 깃허브", url: "https://github.com/goldlight111" },
+  { title: "📚 카페", url: "https://cafe.naver.com/oraclebank" },
+  { title: "📪 이메일", url: "mailto:goldlight111@naver.com" },
 ];
 
 export default function Home() {
