@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:e2e": "next build && node tests/e2e.mjs"
   },
   "dependencies": {
     "mongodb": "^8.0.0",

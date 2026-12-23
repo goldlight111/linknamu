@@ -1,12 +1,15 @@
 import { connection } from "next/server";
 import { linkIds } from "@/lib/links";
 import { clicksCollection, recentKstDays } from "@/lib/mongodb";
+import { isStatsAuthorized, statsUnauthorized } from "@/lib/statsAuth";
 
 const DAYS = 7;
 
 // 최근 7일(KST) 링크별 클릭 수: { days: ["2026-12-17", ...], links: { github: [0,3,...], ... } }
-export async function GET() {
+export async function GET(request: Request) {
   await connection();
+  // proxy 에서도 막지만, matcher 가 바뀌어도 열리지 않게 여기서 한 번 더 확인한다
+  if (!isStatsAuthorized(request.headers.get("authorization"))) return statsUnauthorized();
   try {
     const days = recentKstDays(DAYS);
     const col = await clicksCollection();

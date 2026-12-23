@@ -11,6 +11,9 @@ type GuardDoc = { _id: string; at: Date };
 // (TTL 삭제는 약 60초마다 돌아서 실제로는 이 값 ~ +60초 사이에 풀린다)
 export const GUARD_SECONDS = 60;
 
+// 시험은 MONGODB_DB=linknamu_test 로 띄워 실제 데이터와 분리한다 (tests/e2e.mjs)
+const DB_NAME = process.env.MONGODB_DB || "linknamu";
+
 // 개발 서버는 파일이 바뀔 때마다 모듈을 다시 읽으므로, 연결을 globalThis 에 보관해
 // 새로고침마다 연결 풀이 늘어나지 않게 한다. (서버리스 배포에서도 인스턴스 재사용 시 연결을 이어 씀)
 const globalForMongo = globalThis as typeof globalThis & {
@@ -36,7 +39,7 @@ function getClient(): Promise<MongoClient> {
 
 export async function clicksCollection(): Promise<Collection<ClickDoc>> {
   const client = await getClient();
-  return client.db("linknamu").collection<ClickDoc>("clicks");
+  return client.db(DB_NAME).collection<ClickDoc>("clicks");
 }
 
 // TTL 인덱스를 만들지 못하면 null: guard 기록이 지워지지 않아 클릭이 영원히 막히므로,
@@ -45,7 +48,7 @@ export async function clicksCollection(): Promise<Collection<ClickDoc>> {
 // Atlas 에서 collMod 로 expireAfterSeconds 를 바꾸거나 인덱스를 지운 뒤 배포할 것
 export async function guardsCollection(): Promise<Collection<GuardDoc> | null> {
   const client = await getClient();
-  const col = client.db("linknamu").collection<GuardDoc>("click_guards");
+  const col = client.db(DB_NAME).collection<GuardDoc>("click_guards");
   // createIndex 는 이미 있으면 아무것도 하지 않지만, 요청마다 부르지 않게 인스턴스당 한 번만
   if (!globalForMongo._guardIndexPromise) {
     globalForMongo._guardIndexPromise = col
