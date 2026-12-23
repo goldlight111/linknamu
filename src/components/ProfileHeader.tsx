@@ -6,9 +6,13 @@ type ProfileHeaderProps = {
   imageUrl?: string;
 };
 
+// 둥근 사진 + 흰 테두리 + 부드러운 그림자로 살짝 떠 있는 느낌
+const photoClass =
+  "h-[150px] w-[150px] rounded-full border-4 border-white/90 shadow-[0_12px_32px_-8px_rgb(120_70_30/0.35),0_2px_6px_rgb(120_70_30/0.12)]";
+
 export default function ProfileHeader({ name, bio, imageUrl }: ProfileHeaderProps) {
   return (
-    <header className="flex flex-col items-center gap-4 text-center">
+    <header className="flex flex-col items-center gap-6 text-center">
       {imageUrl ? (
         <Image
           src={imageUrl}
@@ -16,20 +20,22 @@ export default function ProfileHeader({ name, bio, imageUrl }: ProfileHeaderProp
           width={150}
           height={150}
           priority
-          className="h-[150px] w-[150px] rounded-full border-2 border-zinc-300 object-cover dark:border-zinc-700"
+          className={`${photoClass} object-cover`}
         />
       ) : (
-        // 더미 프로필: 사진이 없을 때 이름 첫 글자를 보여 준다
+        // 사진이 없을 때 이름 첫 글자를 보여 준다
         <div
           aria-label={`${name} 프로필 사진`}
-          className="flex h-[150px] w-[150px] items-center justify-center rounded-full border-2 border-zinc-300 bg-zinc-200 text-5xl font-semibold text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400"
+          className={`${photoClass} flex items-center justify-center bg-gradient-to-br from-orange-100 to-orange-200 text-5xl font-semibold text-orange-800/70`}
         >
           {name.charAt(0)}
         </div>
       )}
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold">{name}</h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">{bio}</p>
+      <div className="flex flex-col gap-2">
+        <h1 className="text-[1.65rem] font-bold tracking-tight">{name}</h1>
+        <p className="max-w-[18rem] text-[0.95rem] leading-relaxed text-muted">
+          {bio}
+        </p>
       </div>
     </header>
   );
